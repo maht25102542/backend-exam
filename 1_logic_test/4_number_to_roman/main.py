@@ -17,7 +17,48 @@ output = number can not less than 0
 """
 
 
+# class Solution:
+
+#     def number_to_roman(self, number: int) -> str:
+#         pass
+
 class Solution:
 
     def number_to_roman(self, number: int) -> str:
-        pass
+        if number < 0:
+            return "number can not less than 0"
+
+        if number == 0:
+            return ""
+
+        roman_map = [
+            (1000, "M"),
+            (900, "CM"),
+            (500, "D"),
+            (400, "CD"),
+            (100, "C"),
+            (90, "XC"),
+            (50, "L"),
+            (40, "XL"),
+            (10, "X"),
+            (9, "IX"),
+            (5, "V"),
+            (4, "IV"),
+            (1, "I")
+        ]
+
+        result = ""
+
+        for value, symbol in roman_map:
+            while number >= value:
+                result += symbol
+                number -= value
+
+        return result
+
+solution = Solution()
+
+print(solution.number_to_roman(101))
+print(solution.number_to_roman(4))
+print(solution.number_to_roman(9))
+print(solution.number_to_roman(-1))

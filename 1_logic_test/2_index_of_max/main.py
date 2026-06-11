@@ -17,7 +17,26 @@ output = list can not blank
 """
 
 
+# class Solution:
+
+#     def find_max_index(self, numbers: list) -> int | str:
+#         pass
+
 class Solution:
 
     def find_max_index(self, numbers: list) -> int | str:
-        pass
+        if not numbers:
+            return "list can not blank"
+
+        max_index = 0
+
+        for i in range(1, len(numbers)):
+            if numbers[i] > numbers[max_index]:
+                max_index = i
+
+        return max_index
+
+solution = Solution()
+
+print(solution.find_max_index([1,2,1,3,5,6,4]))
+print(solution.find_max_index([]))
